@@ -24,8 +24,6 @@ const { t } = useI18n()
 
 <style lang="scss" scoped>
 .about {
-  background: var(--color-bg-alt);
-  border-block: var(--border);
 }
 
 .about__intro {

@@ -1,5 +1,5 @@
 <script setup>
-import heroImage from '../assets/photos/hero-navy-polo.webp';
+import heroLogo from '../assets/logo/husl-logo-hero.png';
 import { links } from '../config';
 import { useI18n } from '../composables/useI18n';
 
@@ -12,104 +12,109 @@ const catalogExternal = Boolean(links.catalog);
 
 <template>
   <section id="top" class="hero">
-    <div class="container hero__grid">
-      <div class="hero__copy">
-        <h1>{{ t('hero.title') }}</h1>
-        <p class="hero__lead">{{ t('hero.description') }}</p>
-        <div class="hero__actions">
-          <a
-            class="btn btn--primary"
-            :href="catalogHref"
-            :target="catalogExternal ? '_blank' : null"
-            :rel="catalogExternal ? 'noopener' : null"
-          >{{ t('hero.catalog') }} <span aria-hidden="true">→</span></a>
-          <button class="btn btn--secondary" type="button" data-contact-trigger>{{ t('hero.partner') }}</button>
-        </div>
-      </div>
+    <!-- Soft studio light behind the logo; fades out so the next section needs no hard edge. -->
+    <div class="hero__light" aria-hidden="true"></div>
 
-      <figure class="hero__media">
-        <img :src="heroImage" :alt="t('hero.photoAlt')" width="640" height="782" fetchpriority="high" decoding="async">
-      </figure>
+    <div class="container hero__inner">
+      <h1 class="hero__brand">
+        <img class="hero__logo" :src="heroLogo" alt="HUSL" width="1292" height="280" fetchpriority="high" decoding="async">
+        <span class="hero__title">{{ t('hero.title') }}</span>
+      </h1>
+
+      <p class="hero__lead">{{ t('hero.description') }}</p>
+
+      <div class="hero__actions">
+        <a
+          class="btn btn--primary"
+          :href="catalogHref"
+          :target="catalogExternal ? '_blank' : null"
+          :rel="catalogExternal ? 'noopener' : null"
+        >{{ t('hero.catalog') }}</a>
+        <button class="btn btn--secondary" type="button" data-contact-trigger>{{ t('hero.partner') }}</button>
+      </div>
     </div>
   </section>
 </template>
 
 <style scoped lang="scss">
-.hero__grid {
+.hero {
+  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+  place-items: center;
+  min-height: calc(100svh - var(--header-h));
+  padding-block: clamp(48px, 8vh, 96px) clamp(72px, 12vh, 144px);
+  text-align: center;
+}
+
+/* Extra diffused light, a little above centre. Static. */
+.hero__light {
+  position: absolute;
+  inset: -10% 0 -20%;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 52% 46% at 50% 42%, rgba(88, 89, 96, 0.26) 0%, rgba(65, 66, 71, 0.14) 45%, rgba(41, 42, 46, 0) 100%);
+}
+
+.hero__inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: clamp(32px, 6vw, 112px);
-  padding-block: clamp(32px, 5vw, 80px);
 }
 
-.hero__copy > * {
-  animation: hero-in var(--dur-slow) var(--ease) both;
-
-  &:nth-child(2) { animation-delay: 60ms; }
-  &:nth-child(3) { animation-delay: 120ms; }
+.hero__brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-weight: 500;
 }
 
-h1 {
-  font-size: var(--fs-display);
-  line-height: 1.02;
-  letter-spacing: -0.035em;
+.hero__logo {
+  width: clamp(220px, 40vw, 560px);
+  height: auto;
+  animation: hero-in 1100ms var(--ease) backwards;
+}
+
+.hero__title {
+  margin-top: clamp(24px, 4vh, 44px);
+  color: var(--color-text);
+  font-size: clamp(0.8125rem, 0.72rem + 0.4vw, 1rem);
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  animation: hero-in 900ms var(--ease) 350ms backwards;
 }
 
 .hero__lead {
   max-width: 30em;
-  margin-top: var(--space-5);
+  margin-top: var(--space-4);
   color: var(--color-text-2);
-  font-size: var(--fs-lead);
-  line-height: 1.5;
+  font-size: clamp(0.9375rem, 0.88rem + 0.25vw, 1.0625rem);
+  line-height: 1.6;
+  text-wrap: balance;
+  animation: hero-in 900ms var(--ease) 550ms backwards;
 }
 
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: var(--space-3);
-  margin-top: var(--space-6);
-}
-
-.hero__media {
-  aspect-ratio: 4 / 5;
-  max-height: calc(100svh - var(--header-h) - 64px);
-  min-height: 360px;
-  width: 100%;
-  overflow: hidden;
-  background: var(--color-bg-alt);
-  border-radius: var(--radius);
-  animation: hero-in var(--dur-slow) var(--ease) 100ms both;
-
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 50% 40%;
-  }
+  margin-top: clamp(28px, 5vh, 44px);
+  animation: hero-in 900ms var(--ease) 750ms backwards;
 }
 
 @keyframes hero-in {
-  from { opacity: 0; transform: translateY(12px); }
+  from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: none; }
 }
 
-@media (max-width: 899px) {
-  .hero__grid {
-    grid-template-columns: 1fr;
-    gap: var(--space-6);
-    padding-block: var(--space-6) var(--space-7);
-  }
-
-  .hero__media {
-    max-height: none;
-    min-height: 0;
-    aspect-ratio: 4 / 4.4;
-  }
-}
-
 @media (max-width: 479px) {
+  .hero__title { letter-spacing: 0.2em; }
+
   .hero__actions {
+    width: 100%;
+    max-width: 320px;
     flex-direction: column;
 
     .btn { width: 100%; }

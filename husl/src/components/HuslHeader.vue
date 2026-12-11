@@ -13,6 +13,8 @@ const navItems = [
 ];
 
 const menuOpen = ref(false);
+const scrolled = ref(false);
+const onScroll = () => { scrolled.value = window.scrollY > 24; };
 const toggleMenu = () => { menuOpen.value = !menuOpen.value; };
 const closeMenu = () => { menuOpen.value = false; };
 
@@ -26,17 +28,20 @@ const onBreakpoint = (event) => { if (event.matches) closeMenu(); };
 
 onMounted(() => {
   window.addEventListener('keydown', onKeydown);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
   wide?.addEventListener('change', onBreakpoint);
 });
 
 onUnmounted(() => {
   window.removeEventListener('keydown', onKeydown);
+  window.removeEventListener('scroll', onScroll);
   wide?.removeEventListener('change', onBreakpoint);
 });
 </script>
 
 <template>
-  <header class="site-header" :class="{ 'is-open': menuOpen }">
+  <header class="site-header" :class="{ 'is-open': menuOpen, 'is-scrolled': scrolled }">
     <div class="container site-header__bar">
       <a class="site-header__logo" href="/" aria-label="HUSL">
         <img :src="huslLogo" alt="HUSL" width="350" height="86">
@@ -48,7 +53,7 @@ onUnmounted(() => {
 
       <div class="site-header__tools">
         <LanguageSwitcher class="site-header__lang" />
-        <button class="btn btn--primary btn--sm site-header__cta" type="button" data-contact-trigger>{{ t('nav.contact') }}</button>
+        <button class="btn btn--secondary btn--sm site-header__cta" type="button" data-contact-trigger>{{ t('nav.contact') }}</button>
         <button
           class="menu-toggle"
           type="button"
@@ -83,8 +88,16 @@ onUnmounted(() => {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: var(--color-bg);
-  border-bottom: var(--border);
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+
+  /* Over the hero the bar is see-through; once the page scrolls it becomes a dark, quiet strip. */
+  &.is-scrolled,
+  &.is-open {
+    background: rgba(25, 26, 29, 0.92);
+    border-bottom-color: rgba(52, 53, 57, 0.7);
+  }
 }
 
 .site-header__bar {
@@ -100,8 +113,9 @@ onUnmounted(() => {
   line-height: 0;
 
   img {
-    width: 108px;
+    width: 84px;
     height: auto;
+    opacity: 0.92;
   }
 }
 
@@ -114,9 +128,9 @@ onUnmounted(() => {
   a {
     padding: var(--space-2) 0;
     color: var(--color-text-2);
-    font-size: var(--fs-nav);
+    font-size: 0.75rem;
     font-weight: 600;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     transition: color var(--dur-fast) var(--ease);
 
@@ -168,7 +182,7 @@ onUnmounted(() => {
   .site-header__lang,
   .site-header__cta { display: none; }
 
-  .site-header__logo img { width: 96px; }
+  .site-header__logo img { width: 80px; }
   .menu-toggle { display: block; }
 
   .mobile-menu {
@@ -179,7 +193,7 @@ onUnmounted(() => {
     right: 0;
     grid-template-rows: 0fr;
     visibility: hidden;
-    background: var(--color-bg);
+    background: rgba(25, 26, 29, 0.97);
     border-bottom: var(--border);
     transition:
       grid-template-rows var(--dur) var(--ease),

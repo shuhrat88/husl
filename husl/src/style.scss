@@ -6,22 +6,22 @@
   color-scheme: dark;
 
   /* Colour */
-  --color-bg: #191918;
-  --color-bg-alt: #222220;
-  --color-surface: #292927;
+  --color-bg: #191a1d;
+  --color-bg-alt: #202125;
+  --color-surface: #292a2e;
   --color-text: #e8e6e1;
   --color-text-2: #a3a39c;
   /* Slightly lighter than the brief's #777771 so small text reaches 4.5:1 on --color-bg. */
   --color-text-muted: #8a8a83;
-  --color-line: #343431;
-  --color-line-strong: #4a4a46;
+  --color-line: #343539;
+  --color-line-strong: #414247;
   --color-accent: #d4c9b6;
   --color-btn-bg: #e8e6e1;
   --color-btn-bg-hover: #f3f1ec;
   --color-btn-bg-active: #d6d4cf;
-  --color-btn-text: #191918;
+  --color-btn-text: #191a1d;
   --color-error: #d98c7e;
-  --color-overlay: rgba(14, 14, 13, 0.76);
+  --color-overlay: rgba(12, 13, 15, 0.78);
 
   /* Typography */
   --font-sans: "Manrope", "Inter", system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
@@ -78,7 +78,8 @@ html {
 
 body {
   min-height: 100vh;
-  background: var(--color-bg);
+  position: relative;
+  isolation: isolate;
   color: var(--color-text);
   font-family: var(--font-sans);
   font-size: var(--fs-body);
@@ -86,6 +87,43 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+}
+
+/* --------------------------------------------------------------------------
+   Matte graphite surface: one fixed, static layer behind the whole page.
+   Soft studio light from the upper centre, a faint secondary glow lower right,
+   darker edges, and a barely visible grain. No animation.
+   -------------------------------------------------------------------------- */
+
+body {
+  background-color: var(--color-bg);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 62% at 50% 22%, rgba(65, 66, 71, 0.55) 0%, rgba(52, 53, 57, 0.34) 38%, rgba(41, 42, 46, 0) 78%),
+    radial-gradient(ellipse 70% 50% at 82% 88%, rgba(52, 53, 57, 0.34) 0%, rgba(41, 42, 46, 0) 72%),
+    radial-gradient(ellipse 60% 46% at 10% 70%, rgba(41, 42, 46, 0.5) 0%, rgba(32, 33, 37, 0) 74%),
+    radial-gradient(ellipse 140% 110% at 50% 45%, rgba(25, 26, 29, 0) 52%, rgba(16, 17, 19, 0.78) 100%),
+    linear-gradient(180deg, #202125 0%, #1c1d20 55%, #191a1d 100%);
+}
+
+/* Matte grain: a small tiled noise, very low opacity. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.2 -0.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
 }
 
 /* Chinese has no letter-spacing or uppercase convention; the Latin-tuned

@@ -4,8 +4,8 @@ const messages = {
   ru: {
     meta: { title: 'HUSL — мужская одежда оптом', description: 'HUSL — оптовый поставщик современной мужской одежды для розничных магазинов и торговых партнёров. Алматы, Казахстан.' },
     nav: { skip: 'Перейти к содержимому', label: 'Основная навигация', assortment: 'Ассортимент', about: 'О компании', partnership: 'Сотрудничество', contact: 'Связаться', menu: 'Открыть меню', closeMenu: 'Закрыть меню', language: 'Язык' },
-    hero: { title: 'Мужская одежда оптом.', description: 'HUSL — оптовый поставщик современной мужской одежды для розничных магазинов и торговых партнёров.', catalog: 'Смотреть каталог', partner: 'Стать партнёром', photoAlt: 'Тёмно-синее трикотажное поло' },
-    assortment: { title: 'Ассортимент', catalogLink: 'Перейти в каталог', knit: 'Трикотаж', trousers: 'Брюки', alt: { poloFront: 'Тёмно-серое трикотажное поло', poloBack: 'Тёмно-серое трикотажное поло, вид сзади', trousersFront: 'Тёмные брюки', trousersBack: 'Тёмные брюки, вид сзади' } },
+    hero: { title: 'Мужская одежда оптом', description: 'Оптовые поставки мужской одежды для розничных магазинов и торговых партнёров.', catalog: 'Смотреть каталог', partner: 'Стать партнёром' },
+    assortment: { title: 'Ассортимент', catalogLink: 'Перейти в каталог', blazers: 'Пиджаки', outerwear: 'Верхняя одежда', trousers: 'Брюки', shirts: 'Рубашки', alt: { blazer: 'Тёмно-синий пиджак', outerwear: 'Бордовая куртка на молнии', trousers: 'Чёрные брюки', shirt: 'Белая рубашка' } },
     about: { title: 'О HUSL', description: 'HUSL специализируется на оптовых поставках мужской одежды. Мы работаем с розничными магазинами и торговыми партнёрами, предлагая актуальный ассортимент для их бизнеса.' },
     geography: { label: 'География поставок', countries: ['Армения', 'Азербайджан', 'Беларусь', 'Казахстан', 'Кыргызстан', 'Молдова', 'Россия', 'Таджикистан', 'Узбекистан'] },
     cta: { title: 'Станьте партнёром HUSL.', description: 'Свяжитесь с нами, чтобы узнать условия оптовых поставок и начать сотрудничество.', request: 'Оставить заявку', manager: 'Связаться с менеджером' },
@@ -16,8 +16,8 @@ const messages = {
   kk: {
     meta: { title: 'HUSL — ерлер киімі көтерме', description: 'HUSL — бөлшек сауда дүкендері мен сауда серіктестеріне арналған заманауи ерлер киімін көтерме жеткізуші. Алматы, Қазақстан.' },
     nav: { skip: 'Мазмұнға өту', label: 'Негізгі навигация', assortment: 'Ассортимент', about: 'Компания туралы', partnership: 'Ынтымақтастық', contact: 'Байланысу', menu: 'Мәзірді ашу', closeMenu: 'Мәзірді жабу', language: 'Тіл' },
-    hero: { title: 'Ерлер киімі көтерме.', description: 'HUSL — бөлшек сауда дүкендері мен сауда серіктестеріне арналған заманауи ерлер киімін көтерме жеткізуші.', catalog: 'Каталогты қарау', partner: 'Серіктес болу', photoAlt: 'Қою көк трикотаж поло' },
-    assortment: { title: 'Ассортимент', catalogLink: 'Каталогқа өту', knit: 'Трикотаж', trousers: 'Шалбар', alt: { poloFront: 'Қою сұр трикотаж поло', poloBack: 'Қою сұр трикотаж поло, артқы көрінісі', trousersFront: 'Қою түсті шалбар', trousersBack: 'Қою түсті шалбар, артқы көрінісі' } },
+    hero: { title: 'Ерлер киімі көтерме', description: 'Бөлшек сауда дүкендері мен сауда серіктестеріне ерлер киімін көтерме жеткізу.', catalog: 'Каталогты қарау', partner: 'Серіктес болу' },
+    assortment: { title: 'Ассортимент', catalogLink: 'Каталогқа өту', blazers: 'Пиджактар', outerwear: 'Сыртқы киім', trousers: 'Шалбар', shirts: 'Жейделер', alt: { blazer: 'Қою көк пиджак', outerwear: 'Бордо түсті сырғытпалы куртка', trousers: 'Қара шалбар', shirt: 'Ақ жейде' } },
     about: { title: 'HUSL туралы', description: 'HUSL ерлер киімін көтерме жеткізумен айналысады. Біз бөлшек сауда дүкендері мен сауда серіктестерімен жұмыс істеп, олардың бизнесіне өзекті ассортимент ұсынамыз.' },
     geography: { label: 'Жеткізілім географиясы', countries: ['Армения', 'Әзербайжан', 'Беларусь', 'Қазақстан', 'Қырғызстан', 'Молдова', 'Ресей', 'Тәжікстан', 'Өзбекстан'] },
     cta: { title: 'HUSL серіктесі болыңыз.', description: 'Көтерме жеткізу шарттарын білу және ынтымақтастықты бастау үшін бізбен байланысыңыз.', request: 'Өтінім қалдыру', manager: 'Менеджермен байланысу' },
@@ -28,8 +28,8 @@ const messages = {
   en: {
     meta: { title: "HUSL — men's clothing wholesale", description: "HUSL is a wholesale supplier of contemporary men's clothing for retail stores and trade partners. Almaty, Kazakhstan." },
     nav: { skip: 'Skip to content', label: 'Main navigation', assortment: 'Assortment', about: 'About', partnership: 'Partnership', contact: 'Contact us', menu: 'Open menu', closeMenu: 'Close menu', language: 'Language' },
-    hero: { title: "Men's clothing wholesale.", description: "HUSL is a wholesale supplier of contemporary men's clothing for retail stores and trade partners.", catalog: 'View catalog', partner: 'Become a partner', photoAlt: 'Navy ribbed knit polo' },
-    assortment: { title: 'Assortment', catalogLink: 'Go to catalog', knit: 'Knitwear', trousers: 'Trousers', alt: { poloFront: 'Charcoal ribbed knit polo', poloBack: 'Charcoal ribbed knit polo, back view', trousersFront: 'Dark trousers', trousersBack: 'Dark trousers, back view' } },
+    hero: { title: "Men's clothing wholesale", description: "Wholesale supplies of men's clothing for retail stores and trade partners.", catalog: 'View catalog', partner: 'Become a partner' },
+    assortment: { title: 'Assortment', catalogLink: 'Go to catalog', blazers: 'Blazers', outerwear: 'Outerwear', trousers: 'Trousers', shirts: 'Shirts', alt: { blazer: 'Navy blazer', outerwear: 'Burgundy zip jacket', trousers: 'Black trousers', shirt: 'White shirt' } },
     about: { title: 'About HUSL', description: "HUSL specialises in wholesale supplies of men's clothing. We work with retail stores and trade partners, offering a current range for their business." },
     geography: { label: 'Supply geography', countries: ['Armenia', 'Azerbaijan', 'Belarus', 'Kazakhstan', 'Kyrgyzstan', 'Moldova', 'Russia', 'Tajikistan', 'Uzbekistan'] },
     cta: { title: 'Become a HUSL partner.', description: 'Get in touch to learn the wholesale terms and start working together.', request: 'Submit a request', manager: 'Contact a manager' },
@@ -40,8 +40,8 @@ const messages = {
   zh: {
     meta: { title: 'HUSL — 男装批发', description: 'HUSL 是面向零售门店和贸易伙伴的现代男装批发供应商。哈萨克斯坦阿拉木图。' },
     nav: { skip: '跳到主要内容', label: '主导航', assortment: '商品系列', about: '关于我们', partnership: '合作', contact: '联系我们', menu: '打开菜单', closeMenu: '关闭菜单', language: '语言' },
-    hero: { title: '男装批发。', description: 'HUSL 是面向零售门店和贸易伙伴的现代男装批发供应商。', catalog: '查看商品目录', partner: '成为合作伙伴', photoAlt: '深蓝色罗纹针织 Polo 衫' },
-    assortment: { title: '商品系列', catalogLink: '前往商品目录', knit: '针织', trousers: '长裤', alt: { poloFront: '深灰色罗纹针织 Polo 衫', poloBack: '深灰色罗纹针织 Polo 衫，背面', trousersFront: '深色长裤', trousersBack: '深色长裤，背面' } },
+    hero: { title: '男装批发', description: '为零售门店和贸易伙伴提供男装批发供货。', catalog: '查看商品目录', partner: '成为合作伙伴' },
+    assortment: { title: '商品系列', catalogLink: '前往商品目录', blazers: '西装外套', outerwear: '外套', trousers: '长裤', shirts: '衬衫', alt: { blazer: '深蓝色西装外套', outerwear: '酒红色拉链夹克', trousers: '黑色长裤', shirt: '白色衬衫' } },
     about: { title: '关于 HUSL', description: 'HUSL 专注于男装批发供货。我们与零售门店和贸易伙伴合作，为他们的业务提供当季产品系列。' },
     geography: { label: '供货区域', countries: ['亚美尼亚', '阿塞拜疆', '白俄罗斯', '哈萨克斯坦', '吉尔吉斯斯坦', '摩尔多瓦', '俄罗斯', '塔吉克斯坦', '乌兹别克斯坦'] },
     cta: { title: '成为 HUSL 的合作伙伴。', description: '联系我们，了解批发合作条件并开始合作。', request: '提交申请', manager: '联系经理' },

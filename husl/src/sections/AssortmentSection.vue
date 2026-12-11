@@ -1,19 +1,19 @@
 <script setup>
-import poloFront from '../assets/photos/look-polo-front.webp';
-import trousersFront from '../assets/photos/look-trousers-front.webp';
-import poloBack from '../assets/photos/look-polo-back.webp';
-import trousersBack from '../assets/photos/look-trousers-back.webp';
+import blazer from '../assets/photos/cat-blazer.webp';
+import outerwear from '../assets/photos/cat-outerwear.webp';
+import trousers from '../assets/photos/cat-trousers.webp';
+import shirt from '../assets/photos/cat-shirt.webp';
 import { links } from '../config';
 import { useI18n } from '../composables/useI18n';
 
 const { t } = useI18n();
 
-// Only categories that the product photos actually show.
+// Four different categories of the HUSL range, one product each.
 const looks = [
-  { id: 'polo-front', src: poloFront, width: 562, height: 702, label: 'assortment.knit', alt: 'assortment.alt.poloFront' },
-  { id: 'trousers-front', src: trousersFront, width: 640, height: 800, label: 'assortment.trousers', alt: 'assortment.alt.trousersFront' },
-  { id: 'polo-back', src: poloBack, width: 490, height: 612, label: 'assortment.knit', alt: 'assortment.alt.poloBack' },
-  { id: 'trousers-back', src: trousersBack, width: 640, height: 800, label: 'assortment.trousers', alt: 'assortment.alt.trousersBack' },
+  { id: 'blazer', src: blazer, label: 'assortment.blazers', alt: 'assortment.alt.blazer' },
+  { id: 'outerwear', src: outerwear, label: 'assortment.outerwear', alt: 'assortment.alt.outerwear' },
+  { id: 'trousers', src: trousers, label: 'assortment.trousers', alt: 'assortment.alt.trousers' },
+  { id: 'shirt', src: shirt, label: 'assortment.shirts', alt: 'assortment.alt.shirt' },
 ];
 </script>
 
@@ -26,7 +26,7 @@ const looks = [
         <li v-for="(look, index) in looks" :key="look.id" v-reveal="{ delay: (index % 2) * 80 }" class="look">
           <figure>
             <div class="look__media">
-              <img :src="look.src" :alt="t(look.alt)" :width="look.width" :height="look.height" loading="lazy" decoding="async">
+              <img :src="look.src" :alt="t(look.alt)" width="720" height="900" loading="lazy" decoding="async">
             </div>
             <figcaption>
               <span class="look__index">{{ String(index + 1).padStart(2, '0') }}</span>
@@ -55,18 +55,18 @@ h2 {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(12px, 2vw, 32px);
   align-items: start;
-  margin-top: clamp(32px, 4vw, 56px);
+  margin-top: clamp(20px, 2.4vw, 32px);
 }
 
 /* Editorial stagger: every second card sits lower. */
 .look:nth-child(even) {
-  margin-top: clamp(24px, 4.5vw, 72px);
+  margin-top: clamp(20px, 3.6vw, 56px);
 }
 
 .look__media {
   aspect-ratio: 4 / 5;
   overflow: hidden;
-  background: var(--color-bg-alt);
+  background: var(--color-surface);
   border-radius: var(--radius);
 
   img {

@@ -38,7 +38,7 @@ const managerExternal = Boolean(links.whatsapp);
   align-items: end;
   gap: var(--space-7) clamp(32px, 6vw, 96px);
   padding: clamp(32px, 6vw, 88px);
-  background: var(--color-surface);
+  background: linear-gradient(160deg, rgba(52, 53, 57, 0.5), rgba(32, 33, 37, 0.5));
   border: var(--border);
   border-radius: var(--radius-lg);
 }
