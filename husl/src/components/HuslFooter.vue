@@ -1,6 +1,6 @@
 <script setup>
 import huslLogo from '../assets/logo/husl-logo.png';
-import { contacts, links, phoneHref } from '../config';
+import { links } from '../config';
 import SocialLinks from './SocialLinks.vue';
 import { useI18n } from '../composables/useI18n';
 
@@ -25,7 +25,6 @@ const { t } = useI18n();
         </nav>
 
         <address class="site-footer__contacts">
-          <a :href="phoneHref">{{ contacts.phone }}</a>
           <span>{{ t('footer.location') }}</span>
           <SocialLinks variant="text" />
         </address>
