@@ -17,7 +17,7 @@ const catalogExternal = Boolean(links.catalog);
 
     <div class="container hero__inner">
       <h1 class="hero__brand">
-        <img class="hero__logo" :src="heroLogo" alt="HUSL" width="1292" height="280" fetchpriority="high" decoding="async">
+        <img class="hero__logo" :src="heroLogo" alt="HUSL" width="2261" height="490" fetchpriority="high" decoding="async">
         <span class="hero__title">{{ t('hero.title') }}</span>
       </h1>
 
@@ -72,6 +72,9 @@ const catalogExternal = Boolean(links.catalog);
 .hero__logo {
   width: clamp(220px, 40vw, 560px);
   height: auto;
+  /* Optical nudge to the right. */
+  position: relative;
+  left: clamp(6px, 1.5vw, 22px);
   animation: hero-in 1100ms var(--ease) backwards;
 }
 
