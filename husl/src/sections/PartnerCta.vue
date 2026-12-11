@@ -1,28 +1,79 @@
 <script setup>
+import { links, phoneHref } from '../config';
 import { useI18n } from '../composables/useI18n';
 
 const { t } = useI18n();
+
+// WhatsApp when configured; otherwise the phone number the project already published.
+const managerHref = links.whatsapp || phoneHref;
+const managerExternal = Boolean(links.whatsapp);
 </script>
 
 <template>
-  <section class="partner-cta">
+  <section id="cooperation" class="cta section">
     <div class="container">
-      <div class="partner-cta__content">
-        <p>{{ t('cta.eyebrow') }}</p>
-        <h2><template v-for="(line, index) in t('cta.title').split('|')" :key="line">{{ line }}<br v-if="index < t('cta.title').split('|').length - 1"></template></h2>
-        <span>{{ t('cta.description') }}</span>
-        <button type="button" data-contact-trigger>{{ t('actions.primary') }} <b>→</b></button>
+      <div v-reveal class="cta__card">
+        <div class="cta__copy">
+          <h2>{{ t('cta.title') }}</h2>
+          <p>{{ t('cta.description') }}</p>
+        </div>
+        <div class="cta__actions">
+          <button class="btn btn--primary" type="button" data-contact-trigger>{{ t('cta.request') }} <span aria-hidden="true">→</span></button>
+          <a
+            class="link-arrow"
+            :href="managerHref"
+            :target="managerExternal ? '_blank' : null"
+            :rel="managerExternal ? 'noopener' : null"
+          >{{ t('cta.manager') }} <span aria-hidden="true">→</span></a>
+        </div>
       </div>
     </div>
   </section>
 </template>
 
 <style scoped lang="scss">
-.partner-cta { background: linear-gradient(90deg, #14120f 32%, rgba(20, 18, 15, .26)), url('../assets/backgrounds/partnerbackground.webp') right 45% / 66% auto no-repeat, #14120f; color: #f3f0eb; padding: 90px 0; }
-.partner-cta__content { max-width: 610px; }
-.partner-cta p { color: #b7b1a9; font: 700 12px "Michroma", sans-serif; letter-spacing: 1.5px; margin-bottom: 18px; }
-h2 { font-size: clamp(34px, 3.7vw, 54px); line-height: 1.08; }
-.partner-cta span { display: block; color: #b7b1a9; font-size: 17px; line-height: 1.5; margin-top: 20px; }
-button { background: #f3f0eb; border: 1px solid #f3f0eb; border-radius: 6px; color: #171614; font-size: 15px; margin-top: 28px; padding: 15px 20px; } button b { margin-left: 8px; }
-@media (max-width: 760px) { .partner-cta { background: #14120f; padding: 64px 0; } .partner-cta p { font-size: 11px; letter-spacing: 1px; } .partner-cta h2 { font-size: clamp(34px, 10vw, 44px); } .partner-cta span { font-size: 16px; } }
+.cta__card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--space-7) clamp(32px, 6vw, 96px);
+  padding: clamp(32px, 6vw, 88px);
+  background: var(--color-surface);
+  border: var(--border);
+  border-radius: var(--radius-lg);
+}
+
+h2 {
+  max-width: 14em;
+  font-size: var(--fs-h2);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+p {
+  max-width: 32em;
+  margin-top: var(--space-5);
+  color: var(--color-text-2);
+  font-size: var(--fs-lead);
+  line-height: 1.5;
+}
+
+.cta__actions {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-5);
+}
+
+@media (max-width: 899px) {
+  .cta__card {
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: var(--space-6);
+  }
+}
+
+@media (max-width: 479px) {
+  .cta__actions { justify-items: stretch; }
+  .cta__actions .link-arrow { justify-self: start; }
+}
 </style>

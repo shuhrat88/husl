@@ -1,5 +1,31 @@
-# Vue 3 + Vite
+# HUSL — сайт оптовой мужской одежды
 
-This template should help get you started developing with Vue 3 in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+Одностраничный сайт на Vue 3 + Vite. Языки: русский, казахский, английский, китайский.
 
-Learn more about IDE Support for Vue in the [Vue Docs Scaling up Guide](https://vuejs.org/guide/scaling-up/tooling.html#ide-support).
+## Запуск
+
+```powershell
+cd husl
+npm ci
+npm run dev      # http://localhost:5173
+npm run build    # production-сборка в dist/
+npm run preview  # просмотр собранной версии
+```
+
+## Настройки (`.env.local`, см. `.env.example`)
+
+| Переменная | Назначение |
+| --- | --- |
+| `VITE_CATALOG_URL` | Адрес существующего каталога (кнопка в hero, ссылка в «Ассортименте», футер). Если пусто, кнопка в hero ведёт к блоку «Ассортимент», остальные ссылки не показываются. |
+| `VITE_INSTAGRAM_URL`, `VITE_WHATSAPP_URL` | Ссылки в футере; WhatsApp также используется в «Связаться с менеджером». |
+| `VITE_LEAD_ENDPOINT` | Адрес, куда форма отправляет заявку (POST, JSON). Если пусто, заявка никуда не отправляется — форма только показывает экран «Спасибо». |
+
+Секретные ключи и вебхуки (например, Битрикс24) в `VITE_*` переменные класть нельзя: они попадают в браузерный бандл. Вебхук должен жить на сервере за адресом `VITE_LEAD_ENDPOINT`.
+
+## Структура
+
+- `src/style.scss` — дизайн-токены (цвета, типографика, отступы, анимации) и общие стили кнопок.
+- `src/composables/useI18n.js` — все тексты на четырёх языках, переключение языка, SEO-метаданные.
+- `src/sections/` — Hero, Ассортимент, О HUSL (с географией), Сотрудничество.
+- `src/components/` — шапка, футер, переключатель языка, форма заявки.
+- `src/assets/photos/` — фотографии одежды (WebP).

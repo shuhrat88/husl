@@ -1,139 +1,221 @@
 <script setup>
+import { onMounted, onUnmounted, ref } from 'vue';
 import huslLogo from '../assets/logo/husl-logo.png';
-import { LOCALES, useI18n } from '../composables/useI18n';
+import { useI18n } from '../composables/useI18n';
+import LanguageSwitcher from './LanguageSwitcher.vue';
 
-const { locale, setLocale, t } = useI18n();
+const { t } = useI18n();
+
+const navItems = [
+  { href: '#assortment', key: 'nav.assortment' },
+  { href: '#about', key: 'nav.about' },
+  { href: '#cooperation', key: 'nav.partnership' },
+];
+
+const menuOpen = ref(false);
+const toggleMenu = () => { menuOpen.value = !menuOpen.value; };
+const closeMenu = () => { menuOpen.value = false; };
+
+const onKeydown = (event) => {
+  if (event.key === 'Escape') closeMenu();
+};
+
+// The menu only exists below 900px; reset it when the window grows past that.
+const wide = typeof window !== 'undefined' ? window.matchMedia('(min-width: 900px)') : null;
+const onBreakpoint = (event) => { if (event.matches) closeMenu(); };
+
+onMounted(() => {
+  window.addEventListener('keydown', onKeydown);
+  wide?.addEventListener('change', onBreakpoint);
+});
+
+onUnmounted(() => {
+  window.removeEventListener('keydown', onKeydown);
+  wide?.removeEventListener('change', onBreakpoint);
+});
 </script>
 
 <template>
-  <div class="header-container">
-    <div class="container">
-      <div class="header">
-        <a class="husl-logo" href="/" :aria-label="`HUSL — ${t('nav.about')}`">
-          <img :src="huslLogo" alt="HUSL" width="350" height="86" fetchpriority="high">
-        </a>
+  <header class="site-header" :class="{ 'is-open': menuOpen }">
+    <div class="container site-header__bar">
+      <a class="site-header__logo" href="/" aria-label="HUSL">
+        <img :src="huslLogo" alt="HUSL" width="350" height="86">
+      </a>
 
-        <div class="header-button-list">
-          <ul>
-            <li><a href="#about">{{ t('nav.about') }}</a></li>
-            <li><a href="#geography">{{ t('nav.countries') }}</a></li>
-            <li><a href="#conditions">{{ t('nav.conditions') }}</a></li>
-          </ul>
-        </div>
+      <nav class="site-header__nav" :aria-label="t('nav.label')">
+        <a v-for="item in navItems" :key="item.href" :href="item.href">{{ t(item.key) }}</a>
+      </nav>
 
-        <div class="language-switcher" aria-label="Language selector">
-          <button v-for="code in LOCALES" :key="code" type="button" :class="{ 'is-active': locale === code }" :aria-pressed="locale === code" @click="setLocale(code)">{{ code }}</button>
-        </div>
+      <div class="site-header__tools">
+        <LanguageSwitcher class="site-header__lang" />
+        <button class="btn btn--primary btn--sm site-header__cta" type="button" data-contact-trigger>{{ t('nav.contact') }}</button>
+        <button
+          class="menu-toggle"
+          type="button"
+          :aria-expanded="menuOpen"
+          aria-controls="mobile-menu"
+          :aria-label="menuOpen ? t('nav.closeMenu') : t('nav.menu')"
+          @click="toggleMenu"
+        >
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
 
-        <div class="header-button-price">
-          <button type="button" data-contact-trigger>{{ t('actions.primaryShort') }} →</button>
+    <div id="mobile-menu" class="mobile-menu">
+      <div class="mobile-menu__clip">
+        <div class="container mobile-menu__inner">
+          <nav :aria-label="t('nav.label')">
+            <a v-for="item in navItems" :key="item.href" :href="item.href" @click="closeMenu">{{ t(item.key) }}</a>
+          </nav>
+          <div class="mobile-menu__foot">
+            <LanguageSwitcher />
+            <button class="btn btn--primary" type="button" data-contact-trigger @click="closeMenu">{{ t('nav.contact') }}</button>
+          </div>
         </div>
       </div>
     </div>
-  </div>
+  </header>
 </template>
 
 <style scoped lang="scss">
-.header-container {
-  background: #f3f0eb;
-  padding-bottom: 20px;
-}
-.header {
-  display: grid;
-  grid-template-columns: auto 1fr auto auto;
-  gap: 26px;
-  justify-content: space-between;
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--color-bg);
+  border-bottom: var(--border);
 }
 
-.husl-logo {
+.site-header__bar {
   display: flex;
   align-items: center;
-  padding-top: 20px;
+  gap: var(--space-6);
+  height: var(--header-h);
+}
+
+.site-header__logo {
+  display: block;
+  flex: none;
+  line-height: 0;
 
   img {
-    width: 124px;
+    width: 108px;
     height: auto;
-    filter: brightness(0) saturate(100%);
   }
 }
 
-.header-button-list {
-  ul {
-    display: flex;
-    list-style: none;
-    gap: 20px;
-    padding: 44px 0px 0px 0px;
-    li {
-      font-size: 12px;
-      font-weight: 400;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: all 0.3s ease-in-out;
+.site-header__nav {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  gap: clamp(24px, 3.2vw, 48px);
 
-      &:hover {
-        transform: scale(1.03);
-      }
-
-      a {
-        color: inherit;
-        text-decoration: none;
-      }
-    }
-  }
-}
-
-.header-button-price {
-  margin: 28px 0px 0px 0px;
-  button {
-    background-color: #4c2f27;
-    border: none;
-    padding: 15px 25px;
-    font-size: 12px;
-    font-weight: 400;
-    letter-spacing: 1px;
+  a {
+    padding: var(--space-2) 0;
+    color: var(--color-text-2);
+    font-size: var(--fs-nav);
+    font-weight: 600;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    cursor: pointer;
-    transition: all 0.2s ease-in-out;
-    border-radius: 6px;
-    color: #fff;
-    white-space: nowrap;
+    transition: color var(--dur-fast) var(--ease);
 
-    &:hover {
-      transform: translateY(-2px);
+    &:hover { color: var(--color-text); }
+  }
+}
+
+.site-header__tools {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  margin-left: auto;
+}
+
+.menu-toggle {
+  display: none;
+  position: relative;
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius);
+
+  span {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    height: 1.5px;
+    background: var(--color-text);
+    transition: transform var(--dur) var(--ease), top var(--dur) var(--ease);
+  }
+
+  span:first-child { top: 17px; }
+  span:last-child { top: 25px; }
+
+  &[aria-expanded="true"] {
+    span:first-child { top: 21px; transform: rotate(45deg); }
+    span:last-child { top: 21px; transform: rotate(-45deg); }
+  }
+}
+
+/* Mobile menu: collapses to zero height and slides open. */
+.mobile-menu {
+  display: none;
+}
+
+@media (max-width: 899px) {
+  .site-header__nav,
+  .site-header__lang,
+  .site-header__cta { display: none; }
+
+  .site-header__logo img { width: 96px; }
+  .menu-toggle { display: block; }
+
+  .mobile-menu {
+    display: grid;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    background: var(--color-bg);
+    border-bottom: var(--border);
+    transition:
+      grid-template-rows var(--dur) var(--ease),
+      visibility 0s linear var(--dur);
+  }
+
+  .is-open .mobile-menu {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition: grid-template-rows var(--dur) var(--ease), visibility 0s;
+  }
+
+  .mobile-menu__clip { overflow: hidden; }
+
+  .mobile-menu__inner {
+    display: grid;
+    gap: var(--space-5);
+    padding-block: var(--space-4) var(--space-6);
+
+    nav { display: grid; }
+
+    nav a {
+      padding: var(--space-4) 0;
+      border-bottom: var(--border);
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
     }
   }
-}
 
-.language-switcher { align-self: center; display: flex; gap: 4px; margin-top: 20px; }
-.language-switcher button { background: transparent; border: 0; color: #55514c; font-size: 11px; letter-spacing: .8px; padding: 6px 3px; text-transform: uppercase; }
-.language-switcher button.is-active { color: #171614; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+  .mobile-menu__foot {
+    display: grid;
+    gap: var(--space-4);
+    justify-items: start;
 
-@media (max-width: 900px) {
-  .header {
-    grid-template-columns: auto auto auto;
-    align-items: center;
+    .btn { width: 100%; }
   }
-
-  .header-button-list {
-    display: none;
-  }
-
-  .header-button-price {
-    margin-top: 20px;
-  }
-
-  .language-switcher { justify-self: end; margin-top: 20px; }
-}
-
-@media (max-width: 480px) {
-  .header-container { padding-bottom: 14px; }
-  .husl-logo { padding-top: 14px; }
-  .husl-logo img { width: 106px; }
-  .header-button-price { margin-top: 14px; }
-  .header-button-price button { font-size: 11px; padding: 12px 14px; }
-  .header { gap: 10px; }
-  .language-switcher { margin-top: 14px; }
-  .language-switcher button { font-size: 10px; }
 }
 </style>

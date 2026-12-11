@@ -1,116 +1,118 @@
-<template>
-  <div class="hero-section">
-    <div class="container">
-      <div class="hero-content">
-        <div class="hero-label">{{ t('hero.eyebrow') }}</div>
-        <h1 class="hero-title"><template v-for="(line, index) in t('hero.title').split('|')" :key="line">{{ line }}<br v-if="index < t('hero.title').split('|').length - 1"></template></h1>
-        <div class="hero-description">{{ t('hero.description') }}</div>
-
-        <div class="hero-buttons">
-          <div class="hero-button-conditions"><button type="button" data-contact-trigger>{{ t('actions.primary') }} →</button></div>
-          <div class="hero-button-about"><button type="button" @click="scrollToAbout">{{ t('nav.about') }} <span>→</span></button></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</template>
-
 <script setup>
+import heroImage from '../assets/photos/hero-navy-polo.webp';
+import { links } from '../config';
 import { useI18n } from '../composables/useI18n';
 
 const { t } = useI18n();
 
-const scrollToAbout = () => {
-  document.querySelector('#about')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-}
+// Opens the existing catalog when one is configured; otherwise shows the on-page assortment.
+const catalogHref = links.catalog || '#assortment';
+const catalogExternal = Boolean(links.catalog);
 </script>
 
+<template>
+  <section id="top" class="hero">
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <h1>{{ t('hero.title') }}</h1>
+        <p class="hero__lead">{{ t('hero.description') }}</p>
+        <div class="hero__actions">
+          <a
+            class="btn btn--primary"
+            :href="catalogHref"
+            :target="catalogExternal ? '_blank' : null"
+            :rel="catalogExternal ? 'noopener' : null"
+          >{{ t('hero.catalog') }} <span aria-hidden="true">→</span></a>
+          <button class="btn btn--secondary" type="button" data-contact-trigger>{{ t('hero.partner') }}</button>
+        </div>
+      </div>
+
+      <figure class="hero__media">
+        <img :src="heroImage" :alt="t('hero.photoAlt')" width="640" height="782" fetchpriority="high" decoding="async">
+      </figure>
+    </div>
+  </section>
+</template>
+
 <style scoped lang="scss">
-.hero-section {
-  background: linear-gradient(to right, #f3f0eb 40%, rgba(0, 0, 0, 0) 85%), (url(../assets/backgrounds/huslimagehero.webp) no-repeat 0 50%);
-  background-size: 101%;
-  padding-bottom: 200px;
+.hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 112px);
+  padding-block: clamp(32px, 5vw, 80px);
 }
 
-.hero-label {
-  font-size: 16px;
-  font-weight: 700;
-  padding: 40px 0px 15px 0px;
-  font-family: "Michroma", sans-serif;
-  letter-spacing: 2px;
+.hero__copy > * {
+  animation: hero-in var(--dur-slow) var(--ease) both;
+
+  &:nth-child(2) { animation-delay: 60ms; }
+  &:nth-child(3) { animation-delay: 120ms; }
 }
 
-.hero-title {
-  font-size: clamp(46px, 5vw, 72px);
-  line-height: 1.04;
-  text-transform: uppercase;
-  font-weight: 700;
-  max-width: 600px;
+h1 {
+  font-size: var(--fs-display);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
 }
 
-.hero-description {
-  color: #55514c;
-  font-size: 18px;
-  font-weight: 500;
-  max-width: 388px;
-  padding-top: 20px;
+.hero__lead {
+  max-width: 30em;
+  margin-top: var(--space-5);
+  color: var(--color-text-2);
+  font-size: var(--fs-lead);
   line-height: 1.5;
 }
 
-.hero-button-conditions {
-  margin-top: 30px;
-
-  button {
-    font-size: 15px;
-    font-weight: 400;
-    color: #fff;
-    border: 1px solid #4c2f27;
-    background-color: #4c2f27;
-    padding: 15px 20px;
-    border-radius: 6px;
-    transition: all 0.2s ease;
-    cursor: pointer;
-
-    &:hover {
-      transform: translateY(-2px);
-    }
-  }
-}
-
-.hero-button-about {
-  padding: 46px 0px 0px 0px;
-  button {
-    font-size: 16px;
-    font-weight: 400;
-    color: #55514c;
-    border: none;
-    background-color: #f3f0eb;
-
-    span {
-      display: inline-block;
-      transform: rotate(90deg);
-    }
-  }
-}
-
-.hero-buttons{
+.hero__actions {
   display: flex;
-  gap: 40px;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
 }
 
-@media (max-width: 760px) {
-  .hero-section {
-    background: #f3f0eb;
-    padding: 22px 0 26px;
+.hero__media {
+  aspect-ratio: 4 / 5;
+  max-height: calc(100svh - var(--header-h) - 64px);
+  min-height: 360px;
+  width: 100%;
+  overflow: hidden;
+  background: var(--color-bg-alt);
+  border-radius: var(--radius);
+  animation: hero-in var(--dur-slow) var(--ease) 100ms both;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 40%;
+  }
+}
+
+@keyframes hero-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 899px) {
+  .hero__grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+    padding-block: var(--space-6) var(--space-7);
   }
 
-  .hero-label { font-size: 11px; padding: 0 0 10px; letter-spacing: 1.5px; }
-  .hero-title { font-size: clamp(32px, 9vw, 38px); line-height: 1.05; }
-  .hero-description { font-size: 15px; max-width: none; padding-top: 12px; }
-  .hero-buttons { align-items: flex-start; flex-direction: column; gap: 10px; }
-  .hero-button-conditions { margin-top: 16px; }
-  .hero-button-conditions button { padding: 12px 16px; font-size: 14px; }
-  .hero-button-about { padding: 0; }
-  .hero-button-about button { font-size: 14px; }
+  .hero__media {
+    max-height: none;
+    min-height: 0;
+    aspect-ratio: 4 / 4.4;
+  }
+}
+
+@media (max-width: 479px) {
+  .hero__actions {
+    flex-direction: column;
+
+    .btn { width: 100%; }
+  }
 }
 </style>
