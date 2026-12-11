@@ -2,11 +2,14 @@
 import { onMounted, onUnmounted, ref } from 'vue';
 import huslLogo from '../assets/logo/husl-logo.png';
 import { useI18n } from '../composables/useI18n';
+import { links } from '../config';
 import LanguageSwitcher from './LanguageSwitcher.vue';
 
 const { t } = useI18n();
 
+// The catalog entry is external and comes from config.js; it is dropped when no address is set.
 const navItems = [
+  ...(links.catalog ? [{ href: links.catalog, key: 'nav.catalog', external: true }] : []),
   { href: '#assortment', key: 'nav.assortment' },
   { href: '#about', key: 'nav.about' },
   { href: '#cooperation', key: 'nav.partnership' },
@@ -48,7 +51,7 @@ onUnmounted(() => {
       </a>
 
       <nav class="site-header__nav" :aria-label="t('nav.label')">
-        <a v-for="item in navItems" :key="item.href" :href="item.href">{{ t(item.key) }}</a>
+        <a v-for="item in navItems" :key="item.href" :href="item.href" :target="item.external ? '_blank' : null" :rel="item.external ? 'noopener' : null">{{ t(item.key) }}</a>
       </nav>
 
       <div class="site-header__tools">
@@ -71,7 +74,7 @@ onUnmounted(() => {
       <div class="mobile-menu__clip">
         <div class="container mobile-menu__inner">
           <nav :aria-label="t('nav.label')">
-            <a v-for="item in navItems" :key="item.href" :href="item.href" @click="closeMenu">{{ t(item.key) }}</a>
+            <a v-for="item in navItems" :key="item.href" :href="item.href" :target="item.external ? '_blank' : null" :rel="item.external ? 'noopener' : null" @click="closeMenu">{{ t(item.key) }}</a>
           </nav>
           <div class="mobile-menu__foot">
             <LanguageSwitcher />

@@ -1,12 +1,7 @@
 <script setup>
-import { links, phoneHref } from '../config';
 import { useI18n } from '../composables/useI18n';
 
 const { t } = useI18n();
-
-// WhatsApp when configured; otherwise the phone number the project already published.
-const managerHref = links.whatsapp || phoneHref;
-const managerExternal = Boolean(links.whatsapp);
 </script>
 
 <template>
@@ -18,13 +13,7 @@ const managerExternal = Boolean(links.whatsapp);
           <p>{{ t('cta.description') }}</p>
         </div>
         <div class="cta__actions">
-          <button class="btn btn--primary" type="button" data-contact-trigger>{{ t('cta.request') }} <span aria-hidden="true">→</span></button>
-          <a
-            class="link-arrow"
-            :href="managerHref"
-            :target="managerExternal ? '_blank' : null"
-            :rel="managerExternal ? 'noopener' : null"
-          >{{ t('cta.manager') }} <span aria-hidden="true">→</span></a>
+          <button class="btn btn--primary" type="button" data-contact-trigger>{{ t('cta.request') }}</button>
         </div>
       </div>
     </div>
@@ -76,6 +65,5 @@ p {
 
 @media (max-width: 479px) {
   .cta__actions { justify-items: stretch; }
-  .cta__actions .link-arrow { justify-self: start; }
 }
 </style>

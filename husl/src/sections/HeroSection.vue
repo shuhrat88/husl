@@ -1,11 +1,12 @@
 <script setup>
 import heroLogo from '../assets/logo/husl-logo-hero.png';
 import { links } from '../config';
+import SocialLinks from '../components/SocialLinks.vue';
 import { useI18n } from '../composables/useI18n';
 
 const { t } = useI18n();
 
-// Opens the existing catalog when one is configured; otherwise shows the on-page assortment.
+// The catalog address lives in config.js; without it the button scrolls to the on-page assortment.
 const catalogHref = links.catalog || '#assortment';
 const catalogExternal = Boolean(links.catalog);
 </script>
@@ -32,6 +33,10 @@ const catalogExternal = Boolean(links.catalog);
         >{{ t('hero.catalog') }}</a>
         <button class="btn btn--secondary" type="button" data-contact-trigger>{{ t('hero.partner') }}</button>
       </div>
+    </div>
+
+    <div class="container hero__social">
+      <SocialLinks />
     </div>
   </section>
 </template>
@@ -105,6 +110,21 @@ const catalogExternal = Boolean(links.catalog);
   gap: var(--space-3);
   margin-top: clamp(28px, 5vh, 44px);
   animation: hero-in 900ms var(--ease) 750ms backwards;
+}
+
+/* Small monochrome social icons in the lower-left corner of the first screen. */
+.hero__social {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: clamp(12px, 3vh, 28px);
+  pointer-events: none;
+  animation: hero-in 900ms var(--ease) 950ms backwards;
+
+  :deep(.social-links) {
+    margin-left: -12px;
+    pointer-events: auto;
+  }
 }
 
 @keyframes hero-in {

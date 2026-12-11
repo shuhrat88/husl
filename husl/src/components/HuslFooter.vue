@@ -1,14 +1,11 @@
 <script setup>
 import huslLogo from '../assets/logo/husl-logo.png';
 import { contacts, links, phoneHref } from '../config';
+import SocialLinks from './SocialLinks.vue';
 import { useI18n } from '../composables/useI18n';
 
 const { t } = useI18n();
 
-const socials = [
-  { href: links.instagram, key: 'footer.instagram' },
-  { href: links.whatsapp, key: 'footer.whatsapp' },
-].filter((item) => item.href);
 </script>
 
 <template>
@@ -30,9 +27,7 @@ const socials = [
         <address class="site-footer__contacts">
           <a :href="phoneHref">{{ contacts.phone }}</a>
           <span>{{ t('footer.location') }}</span>
-          <span v-if="socials.length" class="site-footer__social">
-            <a v-for="item in socials" :key="item.key" :href="item.href" target="_blank" rel="noopener">{{ t(item.key) }}</a>
-          </span>
+          <SocialLinks variant="text" />
         </address>
       </div>
 
@@ -83,11 +78,6 @@ const socials = [
   }
 
   span { color: var(--color-text-2); }
-}
-
-.site-footer__social {
-  display: flex;
-  gap: var(--space-5);
 }
 
 small {
