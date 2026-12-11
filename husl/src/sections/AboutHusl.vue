@@ -34,9 +34,11 @@ const { t } = useI18n()
 }
 
 h2 {
+  font-family: var(--font-display);
   font-size: var(--fs-h2);
-  line-height: 1.05;
-  letter-spacing: -0.03em;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
 }
 
 .about__text {
